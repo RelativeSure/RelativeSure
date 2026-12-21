@@ -23,6 +23,8 @@ jobs:
           TIME_ZONE: Europe/Copenhagen
           THEME: github
           AUTO_PUSH: false
+      # Each run clears the output folder, so keep the light cards aside.
+      - run: mv profile-summary-card-output/github "$RUNNER_TEMP/github"
       - name: Dark cards
         uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1 # v0.13.0
         env:
@@ -34,6 +36,7 @@ jobs:
           AUTO_PUSH: false
       - name: Commit if changed
         run: |
+          mv "$RUNNER_TEMP/github" profile-summary-card-output/github
           git add profile-summary-card-output
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
