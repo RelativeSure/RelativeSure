@@ -30,12 +30,13 @@ jobs:
           plugin_languages_details: percentage
           plugin_languages_limit: 8
 
-          # Repos I've contributed to, my own included
+          # Repos I've contributed to outside my own account. Don't enable
+          # plugin_notable_self: METRICS_TOKEN sees private repos and the plugin
+          # can't filter by visibility, so their names would end up public.
           plugin_notable: yes
           plugin_notable_from: all
           plugin_notable_repositories: yes
           plugin_notable_types: commit, pull_request
-          plugin_notable_self: yes
 
           # Issues and PRs I've opened, and how many are closed or merged
           plugin_followup: yes
