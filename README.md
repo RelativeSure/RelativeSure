@@ -15,6 +15,22 @@
 
 </div>
 
+## Certifications
+
+<a href="https://certdirectory.io/profile/rasmus?utm_source=github&utm_medium=readme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://certdirectory.io/badge/rasmus.svg?style=card&theme=dark">
+    <img alt="Rasmus on CertDirectory" src="https://certdirectory.io/badge/rasmus.svg?style=card">
+  </picture>
+</a>
+
+<a href="https://astrona.io/u/rasmus">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://astrona.io/u/rasmus/card.svg?theme=dark&size=wide">
+    <img alt="Rasmus on Astrona" src="https://astrona.io/u/rasmus/card.svg?theme=light&size=wide">
+  </picture>
+</a>
+
 ## Tech stack
 
 **Platform & containers**<br>
@@ -65,27 +81,9 @@ I spend a fair amount of time digging through GitHub and the [CNCF landscape](ht
 ## Collaboration
 Open to contributions and feedback on the CircleCI Megalinter orb. Feel free to reach out on [rasmusj.dk/docs/contact](https://rasmusj.dk/docs/contact).
 
-## Certifications
-
-[![Certified Kubernetes Administrator](https://img.shields.io/badge/Certified_Kubernetes_Administrator-326CE5?style=flat-square&logo=kubernetes&logoColor=white)](https://certdirectory.io/profile/rasmus)
-
-<a href="https://certdirectory.io/profile/rasmus?utm_source=github&utm_medium=readme">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://certdirectory.io/badge/rasmus.svg?style=card&theme=dark">
-    <img alt="Rasmus on CertDirectory" src="https://certdirectory.io/badge/rasmus.svg?style=card">
-  </picture>
-</a>
-
 ## GitHub stats
 
 <img alt="GitHub metrics" src="metrics.terminal.svg">
-
-<a href="https://astrona.io/u/rasmus">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://astrona.io/u/rasmus/card.svg?theme=dark&size=wide">
-    <img alt="Rasmus on Astrona" src="https://astrona.io/u/rasmus/card.svg?theme=light&size=wide">
-  </picture>
-</a>
 
 ![](https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=RelativeSure&theme=nord_dark)
 
