@@ -15,6 +15,13 @@
 
 </div>
 
+## About me
+Most of my work is Kubernetes: running clusters and shipping workloads to them with GitOps through FluxCD.
+
+I build CI/CD pipelines with linting built in, so problems get caught before they reach a cluster. Infrastructure lives in Terraform and Ansible, and anything I do twice ends up as a bash or Python script.
+
+I spend a fair amount of time digging through GitHub and the [CNCF landscape](https://landscape.cncf.io) for tools worth adopting. When something breaks, I want to know why and what stops it happening again. And I like helping teammates get up to speed on new tech.
+
 ## Certifications
 
 <a href="https://certdirectory.io/profile/rasmus?utm_source=github&utm_medium=readme">
@@ -56,13 +63,6 @@
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white)
 
-## About me
-Most of my work is Kubernetes: running clusters and shipping workloads to them with GitOps through FluxCD.
-
-I build CI/CD pipelines with linting built in, so problems get caught before they reach a cluster. Infrastructure lives in Terraform and Ansible, and anything I do twice ends up as a bash or Python script.
-
-I spend a fair amount of time digging through GitHub and the [CNCF landscape](https://landscape.cncf.io) for tools worth adopting. When something breaks, I want to know why and what stops it happening again. And I like helping teammates get up to speed on new tech.
-
 ## Current work
 <!-- CURRENT-WORK:START -->
 | Project | What it is | Last commit | Stars |
@@ -82,8 +82,6 @@ I spend a fair amount of time digging through GitHub and the [CNCF landscape](ht
 Open to contributions and feedback on the CircleCI Megalinter orb. Feel free to reach out on [rasmusj.dk/docs/contact](https://rasmusj.dk/docs/contact).
 
 ## GitHub stats
-
-<img alt="GitHub metrics" src="metrics.terminal.svg">
 
 ![](https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=RelativeSure&theme=nord_dark)
 
