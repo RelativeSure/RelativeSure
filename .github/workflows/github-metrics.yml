@@ -9,7 +9,39 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: lowlighter/metrics@master
+      # Run lowlighter/metrics from source, pinned to a master commit that
+      # Renovate bumps, with our patch on top. A local action can't call itself
+      # "lowlighter", so it builds its image from this checkout instead of
+      # pulling the unpatched prebuilt one.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: lowlighter/metrics
+          # renovate: datasource=git-refs depName=https://github.com/lowlighter/metrics branch=master
+          ref: 366f8b9dfe3a59656c67d5dcad9950f59c9bc96d
+          path: .metrics
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: .self
+          sparse-checkout: .github/patches
+          persist-credentials: false
+      # Achievements queries Projects (classic), which GitHub removed. Fix from
+      # upstream PR #1834. Once upstream merges it the patch applies in reverse,
+      # so we skip it; if it stops applying at all, the run fails on purpose.
+      - name: Patch metrics
+        working-directory: .metrics
+        run: |
+          patch=../.self/.github/patches/metrics-achievements.patch
+          if git apply --check "$patch" 2>/dev/null; then
+            git apply "$patch"
+            echo "Patch applied"
+          elif git apply --reverse --check "$patch" 2>/dev/null; then
+            echo "::notice::Upstream already has the achievements fix. Delete the patch step."
+          else
+            echo "::error::Achievements patch no longer applies to lowlighter/metrics"
+            exit 1
+          fi
+      - uses: ./.metrics
         with:
           token: ${{ secrets.METRICS_TOKEN }}
           filename: metrics.svg
@@ -19,7 +51,7 @@ jobs:
           retries: 3
           retries_delay: 300
           base: header, activity, community, repositories
-          config_order: base.header, isocalendar, languages, notable, followup, base.activity, base.community, base.repositories
+          config_order: base.header, isocalendar, languages, notable, followup, achievements, base.activity, base.community, base.repositories
 
           # Full-year 3D contribution calendar with streak and commits/day
           plugin_isocalendar: yes
@@ -41,3 +73,7 @@ jobs:
           # Issues and PRs I've opened, and how many are closed or merged
           plugin_followup: yes
           plugin_followup_sections: user
+
+          plugin_achievements: yes
+          plugin_achievements_display: compact
+          plugin_achievements_threshold: B

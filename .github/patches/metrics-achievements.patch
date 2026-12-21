@@ -1,0 +1,32 @@
+diff --git a/source/plugins/achievements/list/users.mjs b/source/plugins/achievements/list/users.mjs
+index 8b4ef03814e..de4877d3c87 100644
+--- a/source/plugins/achievements/list/users.mjs
++++ b/source/plugins/achievements/list/users.mjs
+@@ -55,8 +55,8 @@ export default async function({list, login, data, computed, imports, graphql, qu
+ 
+   //Manager
+   {
+-    const value = user.projects.totalCount
+-    const unlock = user.projects.nodes?.shift()
++    const value = user.projectsV2.totalCount
++    const unlock = user.projectsV2.nodes?.shift()
+ 
+     list.push({
+       title: "Manager",
+diff --git a/source/plugins/achievements/queries/achievements.graphql b/source/plugins/achievements/queries/achievements.graphql
+index c7bcb13b334..dc842b87820 100644
+--- a/source/plugins/achievements/queries/achievements.graphql
++++ b/source/plugins/achievements/queries/achievements.graphql
+@@ -47,11 +47,8 @@ query AchievementsDefault {
+         totalCount
+       }
+     }
+-    projects(first: 1, orderBy: {field: CREATED_AT, direction: ASC}) {
++    projectsV2(first: 1, orderBy: {field: CREATED_AT, direction: ASC}) {
+       totalCount
+-      #nodes { This requires additional scopes :/
+-      #  name
+-      #}
+     }
+     packages(first: 1, orderBy: {direction: ASC, field: CREATED_AT}) {
+       totalCount
