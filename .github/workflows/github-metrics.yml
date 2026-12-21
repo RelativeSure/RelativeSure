@@ -9,10 +9,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      # Run lowlighter/metrics from source, pinned to a master commit that
-      # Renovate bumps, with our patch on top. A local action can't call itself
-      # "lowlighter", so it builds its image from this checkout instead of
-      # pulling the unpatched prebuilt one.
+      # Run lowlighter/metrics as a local action, pinned to a master commit that
+      # Renovate bumps. A local action can't call itself "lowlighter", so it
+      # looks for a local image named metrics:forked-<version>; we build that
+      # from the prebuilt upstream image plus our patched files.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: lowlighter/metrics
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: .self
-          sparse-checkout: .github/patches
+          sparse-checkout: .github/metrics
           persist-credentials: false
       # Achievements queries Projects (classic), which GitHub removed. Fix from
       # upstream PR #1834. Once upstream merges it the patch applies in reverse,
@@ -31,7 +31,7 @@ jobs:
       - name: Patch metrics
         working-directory: .metrics
         run: |
-          patch=../.self/.github/patches/metrics-achievements.patch
+          patch=../.self/.github/metrics/achievements.patch
           if git apply --check "$patch" 2>/dev/null; then
             git apply "$patch"
             echo "Patch applied"
@@ -41,6 +41,9 @@ jobs:
             echo "::error::Achievements patch no longer applies to lowlighter/metrics"
             exit 1
           fi
+      - name: Build patched image
+        working-directory: .metrics
+        run: docker build -t "metrics:forked-$(jq -r .version package.json)" -f ../.self/.github/metrics/Dockerfile .
       - uses: ./.metrics
         with:
           token: ${{ secrets.METRICS_TOKEN }}
