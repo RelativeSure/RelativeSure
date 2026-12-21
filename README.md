@@ -41,19 +41,26 @@
 ![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white)
 
 ## About me
-> Platform Engineer with hands-on experience in Kubernetes, Docker containers, and GitOps workflows using FluxCD.
+Most of my work is Kubernetes: running clusters and shipping workloads to them with GitOps through FluxCD.
 
-I build and maintain CI/CD pipelines that help teams deploy code smoothly and reliably, including proper linting of codebase. I work extensively with Terraform and Ansible to manage infrastructure and write bash and python scripts to automate repetitive tasks and make systems more efficient.
+I build CI/CD pipelines with linting built in, so problems get caught before they reach a cluster. Infrastructure lives in Terraform and Ansible, and anything I do twice ends up as a bash or Python script.
 
-I'm curious about discovering new tools on GitHub and staying up to date with emerging CNCF projects that can solve real problems. I'm comfortable working in Linux environments and enjoy using open-source technologies to build better solutions. When things break (and they do), I dig in to figure out what went wrong and how to prevent it next time. I also like helping teammates learn new technologies and creating a supportive environment where everyone can grow.
+I spend a fair amount of time digging through GitHub and the [CNCF landscape](https://landscape.cncf.io) for tools worth adopting. When something breaks, I want to know why and what stops it happening again. And I like helping teammates get up to speed on new tech.
 
 ## Current work
+<!-- CURRENT-WORK:START -->
+| Project | What it is | Last commit | Stars |
+| --- | --- | --- | --- |
+| [LeafLock](https://github.com/RelativeSure/LeafLock) | LeafLock is a privacy-first notes application with end-to-end encryption, real-time collaboration, and a Go backend. | 2026-12-21 | ![](https://img.shields.io/github/stars/RelativeSure/LeafLock?style=flat-square&label=%E2%98%85) |
+| [autocopr-new](https://github.com/RelativeSure/autocopr-new) | Automatic COPR updates from GitHub releases, based on autocopr. | 2026-12-14 | ![](https://img.shields.io/github/stars/RelativeSure/autocopr-new?style=flat-square&label=%E2%98%85) |
+| [websites](https://github.com/RelativeSure/websites) | Monorepo for different varieties for my websites | 2026-08-29 | ![](https://img.shields.io/github/stars/RelativeSure/websites?style=flat-square&label=%E2%98%85) |
+<!-- CURRENT-WORK:END -->
+
+## Also maintaining
 | Project | What it is | Stars |
 | --- | --- | --- |
-| [Autocopr](https://github.com/RelativeSure/autocopr) | Copr repo for Fedora | ![](https://img.shields.io/github/stars/RelativeSure/autocopr?style=flat-square&label=%E2%98%85) |
-| [Build Docker Images](https://github.com/KubeArchitect/build-docker-images) | Custom Docker image builds | ![](https://img.shields.io/github/stars/KubeArchitect/build-docker-images?style=flat-square&label=%E2%98%85) |
-| [CircleCI Megalinter Orb](https://github.com/KubeArchitect/circleci-megalinter-orb) | CircleCI orb for Megalinter | ![](https://img.shields.io/github/stars/KubeArchitect/circleci-megalinter-orb?style=flat-square&label=%E2%98%85) |
-| [Personal Monorepo Site](https://github.com/RelativeSure/websites) | Monorepo with different websites | ![](https://img.shields.io/github/stars/RelativeSure/websites?style=flat-square&label=%E2%98%85) |
+| [CircleCI MegaLinter orb](https://github.com/KubeArchitect/circleci-megalinter-orb) | Runs MegaLinter in CircleCI, so many linters run in one job | ![](https://img.shields.io/github/stars/KubeArchitect/circleci-megalinter-orb?style=flat-square&label=%E2%98%85) |
+| [build-docker-images](https://github.com/KubeArchitect/build-docker-images) | Custom Docker image builds | ![](https://img.shields.io/github/stars/KubeArchitect/build-docker-images?style=flat-square&label=%E2%98%85) |
 
 ## Collaboration
 Open to contributions and feedback on the CircleCI Megalinter orb. Feel free to reach out on [rasmusj.dk/docs/contact](https://rasmusj.dk/docs/contact).
