@@ -19,7 +19,7 @@ jobs:
           retries: 3
           retries_delay: 300
           base: header, activity, community, repositories
-          config_order: base.header, isocalendar, languages, followup, base.activity, base.community, base.repositories
+          config_order: base.header, isocalendar, languages, notable, followup, base.activity, base.community, base.repositories
 
           # Full-year 3D contribution calendar with streak and commits/day
           plugin_isocalendar: yes
@@ -29,6 +29,12 @@ jobs:
           plugin_languages_sections: most-used
           plugin_languages_details: percentage
           plugin_languages_limit: 8
+
+          # Orgs and projects I've contributed to
+          plugin_notable: yes
+          plugin_notable_from: all
+          plugin_notable_repositories: yes
+          plugin_notable_types: commit, pull_request
 
           # Issues and PRs I've opened, and how many are closed or merged
           plugin_followup: yes

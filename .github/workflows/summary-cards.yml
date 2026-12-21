@@ -1,0 +1,42 @@
+name: Summary cards
+
+# Productive-time and commit-language cards. They stand in for the metrics
+# habits and recently-used-languages sections, which broke when GitHub
+# stopped sending commit details in push events.
+on:
+  schedule: [{cron: "15 0 * * *"}]
+  workflow_dispatch:
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Light cards
+        uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1 # v0.13.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          TIME_ZONE: Europe/Copenhagen
+          THEME: github
+          AUTO_PUSH: false
+      - name: Dark cards
+        uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1 # v0.13.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          TIME_ZONE: Europe/Copenhagen
+          THEME: github_dark
+          AUTO_PUSH: false
+      - name: Commit if changed
+        run: |
+          git add profile-summary-card-output
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update summary cards - [Skip GitHub Action]"
+          git push
