@@ -30,11 +30,12 @@ jobs:
           plugin_languages_details: percentage
           plugin_languages_limit: 8
 
-          # Orgs and projects I've contributed to
+          # Repos I've contributed to, my own included
           plugin_notable: yes
           plugin_notable_from: all
           plugin_notable_repositories: yes
           plugin_notable_types: commit, pull_request
+          plugin_notable_self: yes
 
           # Issues and PRs I've opened, and how many are closed or merged
           plugin_followup: yes

@@ -84,3 +84,12 @@ Open to contributions and feedback on the CircleCI Megalinter orb. Feel free to 
 ## GitHub stats
 
 <img alt="GitHub metrics for RelativeSure" src="metrics.svg">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile-summary-card-output/github_dark/4-productive-time.svg">
+  <img alt="Commits by hour of day" src="profile-summary-card-output/github/4-productive-time.svg" width="49%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile-summary-card-output/github_dark/2-most-commit-language.svg">
+  <img alt="Top languages by commit" src="profile-summary-card-output/github/2-most-commit-language.svg" width="49%">
+</picture>
