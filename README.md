@@ -67,7 +67,7 @@ I spend a fair amount of time digging through GitHub and the [CNCF landscape](ht
 <!-- CURRENT-WORK:START -->
 | Project | What it is | Last commit | Stars |
 | --- | --- | --- | --- |
-| [LeafLock](https://github.com/RelativeSure/LeafLock) | LeafLock is a privacy-first notes application with end-to-end encryption, real-time collaboration, and a Go backend. | 2026-12-21 | ![](https://img.shields.io/github/stars/RelativeSure/LeafLock?style=flat-square&label=%E2%98%85) |
+| [LeafLock](https://github.com/RelativeSure/LeafLock) | LeafLock is a privacy-first notes application with end-to-end encryption, real-time collaboration, and a Go backend. | 2026-12-22 | ![](https://img.shields.io/github/stars/RelativeSure/LeafLock?style=flat-square&label=%E2%98%85) |
 | [autocopr-new](https://github.com/RelativeSure/autocopr-new) | Automatic COPR updates from GitHub releases, based on autocopr. | 2026-12-14 | ![](https://img.shields.io/github/stars/RelativeSure/autocopr-new?style=flat-square&label=%E2%98%85) |
 | [websites](https://github.com/RelativeSure/websites) | Monorepo for different varieties for my websites | 2026-08-29 | ![](https://img.shields.io/github/stars/RelativeSure/websites?style=flat-square&label=%E2%98%85) |
 <!-- CURRENT-WORK:END -->
